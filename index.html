@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekend Plate — order this week, delivered at the weekend</title>
+  <meta name="description" content="Order food any day of the week. Delivered on Saturday or Sunday.">
+  <meta name="theme-color" content="#FFF4E6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="demo-banner" id="demoBanner" hidden>Demo mode — payments are simulated until a Paystack key is added in <code>config.js</code></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="logo-mark">🍽️</span><span data-brand>Weekend Plate</span></a>
+  <nav class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#order">Menu</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-dark btn-sm" href="#order">Order now</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill reveal"><span class="dot"></span><span id="heroPill">Taking orders for this weekend</span></div>
+      <h1 class="reveal">Order this week.<br><em>Eat this weekend.</em></h1>
+      <p class="lead reveal">We take orders Monday to Friday and deliver on Saturday and Sunday. Order one plate or as many as you need.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-lg" href="#order">See the menu <span class="arrow">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#order">Bulk order</a>
+      </div>
+
+      <div class="countdown reveal" aria-live="off">
+        <div class="countdown-label">Orders close in</div>
+        <div class="countdown-clock">
+          <div><b id="cdD">0</b><span>days</span></div>
+          <div><b id="cdH">0</b><span>hrs</span></div>
+          <div><b id="cdM">0</b><span>min</span></div>
+          <div><b id="cdS">0</b><span>sec</span></div>
+        </div>
+        <div class="countdown-note" id="cdNote"></div>
+      </div>
+    </div>
+
+    <div class="hero-art reveal">
+      <div class="blob"></div>
+      <span class="float f1">🍅</span>
+      <span class="float f2">🌶️</span>
+      <span class="float f3">🧅</span>
+      <span class="float f4">🌿</span>
+      <span class="float f5">🍗</span>
+
+      <div class="plate">
+        <img id="heroImg" alt="">
+        <span class="plate-fallback" id="heroFallback" hidden>🍽️</span>
+      </div>
+      <svg class="steam" viewBox="100 0 200 120" aria-hidden="true" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+        <path d="M150 110c-14-18 14-30 0-50s14-30 0-48"/>
+        <path d="M200 110c-14-18 14-30 0-50s14-30 0-48"/>
+        <path d="M250 110c-14-18 14-30 0-50s14-30 0-48"/>
+      </svg>
+
+      <div class="sticker">
+        <small>from</small>
+        <b data-price>₦0</b>
+        <small>per plate</small>
+      </div>
+      <div class="chip chip-a">🔥 Cooked fresh</div>
+      <div class="chip chip-b">🛵 Weekend delivery</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Order all week</span><i>✦</i><span>Cooked fresh</span><i>✦</i><span>Delivered Saturday &amp; Sunday</span><i>✦</i><span>One plate or fifty</span><i>✦</i><span>Pay online</span><i>✦</i>
+      <span>Order all week</span><i>✦</i><span>Cooked fresh</span><i>✦</i><span>Delivered Saturday &amp; Sunday</span><i>✦</i><span>One plate or fifty</span><i>✦</i><span>Pay online</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Order midweek. Eat at the weekend.</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-anim" data-lottie="plate" aria-hidden="true"></div>
+        <span class="step-n">01</span>
+        <h3>Place your order</h3>
+        <p>Choose your food and the number of plates, then pay online. Orders close <span data-cutoff-text>Friday 6pm</span>.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-anim" data-lottie="pot" aria-hidden="true"></div>
+        <span class="step-n">02</span>
+        <h3>We cook it</h3>
+        <p>Your food is cooked for the weekend, not before.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-anim" data-lottie="delivery" aria-hidden="true"></div>
+        <span class="step-n">03</span>
+        <h3>Get it at the weekend</h3>
+        <p>We deliver on Saturday or Sunday, whichever you choose. Pickup is also available.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="section order-section" id="order">
+    <div class="section-head reveal">
+      <span class="eyebrow">The menu</span>
+      <h2>On the menu this week</h2>
+    </div>
+
+    <form class="order-grid" id="orderForm" novalidate>
+      <div class="order-main">
+
+        <fieldset class="card reveal">
+          <legend><span class="num">1</span> Pick your food</legend>
+          <div class="menu" id="menu"></div>
+          <p class="hint" id="bulkHint"></p>
+        </fieldset>
+
+        <fieldset class="card reveal">
+          <legend><span class="num">2</span> When &amp; how?</legend>
+          <div class="choice-grid" id="dayChoices"></div>
+          <div class="choice-grid" id="methodChoices">
+            <label class="choice"><input type="radio" name="method" value="delivery" checked><span><b>🛵 Delivery</b><small id="deliveryFeeText"></small></span></label>
+            <label class="choice" id="pickupChoice"><input type="radio" name="method" value="pickup"><span><b>🛍️ Pickup</b><small>Free</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card reveal">
+          <legend><span class="num">3</span> Your details</legend>
+          <div class="fields">
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span>Phone (WhatsApp)</span><input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()\-]{7,}"></label>
+            <label class="field full"><span>Email <small>for your receipt</small></span><input name="email" type="email" autocomplete="email" required></label>
+            <div class="full" id="addressFields">
+              <label class="field"><span>Delivery address</span><input name="address" autocomplete="street-address" required placeholder="House number and street"></label>
+              <div class="fields">
+                <label class="field"><span>Area / city</span><input name="area" autocomplete="address-level2" required></label>
+                <label class="field"><span>Landmark <small>optional</small></span><input name="landmark"></label>
+              </div>
+            </div>
+            <p class="hint full" id="pickupNote" hidden></p>
+            <label class="field full"><span>Order notes <small>optional</small></span><textarea name="note" rows="2"></textarea></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="summary reveal" id="summary">
+        <h3>Your order</h3>
+        <div id="sumLines"></div>
+        <div class="sum-line discount" id="sumDiscountRow" hidden><span id="sumDiscountLabel">Bulk discount</span><b id="sumDiscount"></b></div>
+        <div class="sum-line"><span id="sumMethod">Delivery</span><b id="sumDelivery"></b></div>
+        <div class="sum-total"><span>Total</span><b id="sumTotal"></b></div>
+        <div class="sum-when"><span>📅</span><div><b id="sumDay"></b><small id="sumCutoff"></small></div></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="payBtn">Pay <span id="payAmount"></span></button>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="secure">🔒 Secure payment by Paystack — card, transfer or USSD</p>
+      </aside>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>When will I get my food?</summary><p>On the Saturday or Sunday after you order. You pick the day at checkout. If you order after <span data-cutoff-text>Friday 6pm</span>, it comes the following weekend.</p></details>
+      <details><summary>Can I order in bulk?</summary><p>Yes. Enter the number of plates you need. For large orders, message us on WhatsApp first.</p></details>
+      <details><summary>How do I pay?</summary><p>On this site, through Paystack. Card, bank transfer and USSD all work.</p></details>
+      <details><summary>Can I change or cancel my order?</summary><p>Yes, if you message us on WhatsApp before <span data-cutoff-text>Friday 6pm</span>. After that we can't make changes.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-cta">
+    <h2>Hungry yet?</h2>
+    <a class="btn btn-light btn-lg" href="#order">Order for this weekend <span class="arrow">→</span></a>
+  </div>
+  <div class="footer-row">
+    <span class="logo"><span class="logo-mark">🍽️</span><span data-brand>Weekend Plate</span></span>
+    <div class="footer-links">
+      <a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="igLink" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+    </div>
+    <small>© <span id="year"></span> <span data-brand>Weekend Plate</span></small>
+  </div>
+</footer>
+
+<!-- mobile sticky bar -->
+<a class="mobile-bar" id="mobileBar" href="#summary">
+  <span><small id="mbItems"></small><b id="mbTotal"></b></span>
+  <span class="btn btn-primary">Checkout →</span>
+</a>
+
+<!-- success modal -->
+<div class="modal" id="successModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+    <h3 id="successTitle">Order confirmed!</h3>
+    <p id="successText"></p>
+    <dl class="receipt" id="receipt"></dl>
+    <a class="btn btn-wa btn-lg btn-block" id="successWa" href="#" target="_blank" rel="noopener">Send order to WhatsApp</a>
+    <button class="btn btn-ghost btn-block" type="button" id="successClose">Done</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script src="lottie/plate.js"></script>
+<script src="lottie/pot.js"></script>
+<script src="lottie/delivery.js"></script>
+<script src="https://js.paystack.co/v2/inline.js" async></script>
+<script src="app.js"></script>
+</body>
+</html>
